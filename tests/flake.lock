@@ -20,7 +20,7 @@
     "nixlib": {
       "locked": {
         "lastModified": 0,
-        "narHash": "sha256-3mfKkL/EwjjNs8pmOZyGgs2HVI+qSf12GdL1/ilmVFQ=",
+        "narHash": "sha256-nb6Mr7fomj4aFD+x5nH9ZVcd3oNMIdH+ZvIqnNQKx9E=",
         "path": "../.",
         "type": "path"
       },
@@ -31,11 +31,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794537146,
-        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
@@ -45,11 +45,28 @@
         "type": "github"
       }
     },
+    "non-flake": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796793864,
+        "narHash": "sha256-ifvjFScQaPurnt9CirXXKo/WAMepe8wukjRsOVqnwrM=",
+        "owner": "rust-lang",
+        "repo": "rust",
+        "rev": "08e65cea5968ab0ae12edfeed29f35ce309e51d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "repo": "rust",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "external": "external",
         "nixlib": "nixlib",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "non-flake": "non-flake"
       }
     }
   },

@@ -20,13 +20,16 @@ in rec {
   in
     lib.mapAttrs'
     (
-      input_name: flake_input: let
-        hasSystem = builtins.any (output: output ? ${system}) (lib.attrValues flake_input.outputs);
-        withSystem = builtins.mapAttrs (mapFlakeSystemOutput system) flake_input.outputs;
-      in
-        if hasSystem == true
-        then lib.nameValuePair "${input_name}'" withSystem
-        else lib.nameValuePair input_name withSystem
+      input_name: flake_input:
+        if flake_input ? outputs
+        then let
+          hasSystem = builtins.any (output: output ? ${system}) (lib.attrValues flake_input.outputs);
+          withSystem = builtins.mapAttrs (mapFlakeSystemOutput system) flake_input.outputs;
+        in
+          if hasSystem == true
+          then lib.nameValuePair "${input_name}'" withSystem
+          else lib.nameValuePair input_name withSystem
+        else lib.nameValuePair input_name flake_input
     )
     safeInputs;
 

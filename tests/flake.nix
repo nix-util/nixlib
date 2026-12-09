@@ -5,11 +5,15 @@
 
     external.url = "path:./external/";
     external.inputs.nixpkgs.follows = "nixpkgs";
+
+    non-flake.url = "github:rust-lang/rust";
+    non-flake.flake = false;
   };
 
   outputs = {nixlib, ...} @ inputs:
     nixlib.flake inputs ({
       self,
+      non-flake,
       lib,
       libsys,
       ...
