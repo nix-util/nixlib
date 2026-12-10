@@ -5,6 +5,10 @@
 
     rust-overlay.url = "github:oxalica/rust-overlay";
     rust-overlay.inputs.nixpkgs.follows = "nixpkgs";
+
+    opencode-sandbox.url = "github:opencodesandbox/opencode-sandbox?ref=feat/opencodev2";
+    opencode-sandbox.inputs.nixpkgs.follows = "nixpkgs";
+    opencode-sandbox.inputs.nixlib.follows = "nixlib";
   };
 
   outputs = {nixlib, ...} @ inputs:
@@ -23,17 +27,39 @@
 
       perSystem = {
         self',
+        opencode-sandbox',
         pkgs,
         lib,
         libpkgs,
         ...
       }: {
+        formatter = pkgs.alejandra;
+
+        packages = {
+          sandbox = opencode-sandbox'.packages.sandbox.override {
+            opencode-sandbox = {
+              # git.remote.url = "https://github.com/";
+              git.shutdown.pushOnExit = false;
+              git.withLocalChanges = true;
+
+              forwardPorts = [8888];
+              env.extend = [self'.packages.devenv];
+              opencode.config.mountHomeConfig = true;
+            };
+          };
+
+          devenv = libpkgs.mkEnv {
+            packages = with pkgs; [
+              (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
+              self'.formatter
+            ];
+          };
+        };
+
         devShells = {
           default = with pkgs;
             mkShell {
-              packages = [
-                (rust-bin.fromRustupToolchainFile ./rust-toolchain.toml)
-              ];
+              packages = [self'.packages.devenv];
             };
         };
       };

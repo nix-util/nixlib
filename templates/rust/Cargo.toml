@@ -1,0 +1,39 @@
+[package]
+version = "0.1.0"
+edition = "2024"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+unreachable_pub = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cargo = { level = "warn", priority = -1 }
+
+too_many_lines = "allow"
+too_many_arguments = "allow"
+cast_ptr_alignment = "allow"
+wildcard_imports = "allow"
+struct_field_names = "allow"
+
+shadow_same = "forbid"
+shadow_reuse = "forbid"
+shadow_unrelated = "forbid"
+
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "forbid"
+todo = "warn"
+
+unwrap_used = "deny"
+expect_used = "deny"
+cast_possible_truncation = "allow"
+
+undocumented_unsafe_blocks = "warn"
+clone_on_ref_ptr = "warn"
+str_to_string = "warn"
+semicolon_if_nothing_returned = "warn"
+
+[dependencies]

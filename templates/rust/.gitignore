@@ -1,3 +1,11 @@
 # Nix
 
-/result
+/result*
+
+# Secrets
+
+.env
+
+# Cargo
+
+/target
